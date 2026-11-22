@@ -69,7 +69,7 @@
       "path": "requirements-dev.txt",
       "rule": "unhashed-requirement",
       "scope": "dependencies",
-      "evidence": "ruff==0.17.3",
+      "evidence": "ruff==0.17.5",
       "issue": "https://github.com/reihlinstinct/wd-face-recognition/issues/123",
       "reason": "Pre-existing requirement entry without exact version and sha256 hash; tracked for hash pinning in this issue."
     },
