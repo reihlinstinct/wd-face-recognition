@@ -24,3 +24,21 @@ Container numbers are ESTIMATES - the on-device self-test
 
 Go is a reference candidate per the owner decision and is skipped unless its
 inclusion is trivial; the shootout compares C++ vs Rust vs Python.
+
+## Compiled dependency cache identity
+
+The three ncnn consumers run in Debian11 containers. Their compiled dependency
+cache is exact-only and binds the build script (including pinned source digest
+and flags), container OS identity, machine architecture, compiler, CMake and
+protobuf compiler versions. Unrelated application release metadata is excluded.
+There is deliberately no broad restore prefix for compiled output. A toolchain
+or recipe change starts cold. The script emits no credentials or input data.
+
+A hit remains an optimization, not evidence of a successful application build.
+A file manifest checks restored installed outputs and the build recipe. Missing,
+changed or symlinked files discard the restored work directory and rebuild from
+the hash-checked source archive. This detects corruption, not a malicious writer
+that can replace both files and manifest; trusted cache-writer scope is still
+required. Existing build and package verification steps still run. The separate pinned
+model ZIP cache and its digest verification are unchanged. No images, private
+models, reports, runtime data or test results are added to the compiled cache.

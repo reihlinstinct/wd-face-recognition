@@ -40,11 +40,16 @@ jobs:
       - name: Install Python deps
         run: python3 -m pip install --no-cache-dir pillow onnx-simplifier==0.4.36 pnnx==20261020
 
+      - name: Identify the compiled dependency toolchain
+        id: ncnn-cache
+        run: python3 scripts/ci/ncnn_cache_identity.py
+
       - name: Cache the ncnn build
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: /tmp/ncnn-build
-          key: ncnn-20261020-noavx-v2
+          # Exact compiled compatibility only, no cross-toolchain restore prefix.
+          key: ${{ steps.ncnn-cache.outputs.key }}
 
       - name: Build ncnn (static, no AVX) + onnx2ncnn
         run: bench/ncnn/build-ncnn.sh /tmp/ncnn-build
